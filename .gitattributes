@@ -1,0 +1,11 @@
+* text eol=lf
+
+# Compiled/binary artifacts MUST be excluded from the `* text eol=lf` rule above, which
+# otherwise runs CRLF->LF normalization on them. That rule is exactly what once corrupted
+# a committed .pyd: a CRLF byte pair inside the DLL was collapsed, shrinking it by one
+# byte and breaking the PE header offsets.
+*.pyd binary
+*.so binary
+*.dll binary
+*.bin binary
+*.replay -text

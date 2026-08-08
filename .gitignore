@@ -1,0 +1,10 @@
+target/
+
+# Compiled Python extension modules produced by `maturin build --features python`.
+*.pyd
+*.so
+
+# The competition ruleset and replay files belong to Correlation One and are not
+# redistributed here; drop your own copies in place to run the fidelity harness.
+game-configs.json
+*.replay
